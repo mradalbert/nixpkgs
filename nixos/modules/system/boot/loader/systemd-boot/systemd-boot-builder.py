@@ -311,7 +311,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
         os.environ["NIXOS_INSTALL_BOOTLOADER"] = "1"
 
     # flags to pass to bootctl install/update
-    bootctl_flags = [ "--random-seed=no" ]
+    bootctl_flags = []
 
     if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
         bootctl_flags.append(f"--boot-path={BOOT_MOUNT_POINT}")
@@ -327,7 +327,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
         LOADER_CONF.unlink(missing_ok=True)
 
         run(
-            [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
+            [f"{SYSTEMD}/bin/bootctl", "--random-seed=no", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
             + bootctl_flags
             + ["install"]
         )
@@ -337,7 +337,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
             [f"{SYSTEMD}/bin/bootctl", "--version"], stdout=subprocess.PIPE
         ).stdout.split()[2]
         installed_out = run(
-            [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}", "status"],
+            [f"{SYSTEMD}/bin/bootctl", "--random-seed=no", f"--esp-path={EFI_SYS_MOUNT_POINT}", "status"],
             stdout=subprocess.PIPE,
         ).stdout
 
@@ -368,7 +368,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
         if installed_version < available_version:
             print("updating systemd-boot from %s to %s" % (installed_version, available_version), file=sys.stderr)
             run(
-                [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
+                [f"{SYSTEMD}/bin/bootctl", "--random-seed=no", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
                 + bootctl_flags
                 + ["update"]
             )
