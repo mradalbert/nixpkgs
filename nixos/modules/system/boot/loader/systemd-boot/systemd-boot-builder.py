@@ -311,7 +311,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
         os.environ["NIXOS_INSTALL_BOOTLOADER"] = "1"
 
     # flags to pass to bootctl install/update
-    bootctl_flags = []
+    bootctl_flags = [ "--random-seed=no" ]
 
     if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
         bootctl_flags.append(f"--boot-path={BOOT_MOUNT_POINT}")
